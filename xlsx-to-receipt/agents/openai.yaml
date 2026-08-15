@@ -1,0 +1,4 @@
+interface:
+  display_name: "Excel Receipt Generator"
+  short_description: "Generate verified receipt PDFs from an Excel workbook"
+  default_prompt: "Use this skill to generate individually named receipt PDFs and a ZIP from my Excel file."

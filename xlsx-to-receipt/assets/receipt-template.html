@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #fff; }
+    body { color: #111; font-family: "Times New Roman", Times, serif; }
+    .page { position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #fff; }
+    .receipt { position: absolute; left: 31.9mm; top: 42.1mm; width: 149.9mm; height: 190.2mm; border: 0.18mm solid #111; font-size: 10.5pt; }
+    .header { height: 43.4mm; display: flex; border-bottom: 0.18mm solid #111; }
+    .logo-cell { width: 26.9mm; flex: 0 0 26.9mm; display: flex; align-items: flex-start; justify-content: center; padding-top: 5.5mm; border-right: 0.18mm solid #111; }
+    .logo-cell img { width: 26.2mm; height: 31.2mm; object-fit: contain; }
+    .company { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 6.2mm; text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.42; white-space: nowrap; }
+    .company strong { font-size: 11pt; }
+    .title { height: 17.6mm; display: flex; align-items: center; justify-content: center; border-bottom: 0.18mm solid #111; font-size: 12pt; font-weight: 700; }
+    .details { height: 26.4mm; }
+    .detail-row { height: 13.2mm; display: grid; border-bottom: 0.18mm solid #111; }
+    .bill-row { grid-template-columns: 26.9mm 57.5mm 35.3mm 30.2mm; }
+    .reference-row { grid-template-columns: 59.4mm 25mm 35.3mm 30.2mm; }
+    .detail-row > div { display: flex; align-items: center; padding: 0 1.2mm; border-right: 0.18mm solid #111; white-space: nowrap; }
+    .detail-row > div:last-child { border-right: 0; }
+    .detail-label { justify-content: center; text-align: center; }
+    .detail-value { justify-content: flex-start; }
+    .date-value, .invoice-value { justify-content: center; text-align: center; }
+    .items { height: 52.8mm; }
+    .items-row { height: 13.2mm; display: grid; grid-template-columns: 14.4mm 45mm 25mm 35.3mm 30.2mm; border-bottom: 0.18mm solid #111; }
+    .items-row > div { display: flex; align-items: center; justify-content: center; padding: 0 1mm; border-right: 0.18mm solid #111; text-align: center; }
+    .items-row > div:last-child { border-right: 0; }
+    .items-header { font-size: 10.5pt; }
+    .data-row .description { justify-content: center; text-align: center; line-height: 1.18; padding-left: 1mm; }
+    .amount { font-size: 12pt; white-space: nowrap; }
+    .total-row { grid-template-columns: 84.4mm 35.3mm 30.2mm; }
+    .total-row .total-label { line-height: 1.1; font-size: 10.5pt; }
+    .footer { height: 50mm; padding: 1.7mm 1.6mm; font-size: 9.5pt; font-style: italic; font-weight: 700; line-height: 1.55; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <article class="receipt">
+      <header class="header">
+        <div class="logo-cell"><img src="source-receipt-logo.png" alt="51Talk logo"></div>
+        <section class="company"><strong>51TALK TRAINING SDN BHD (1460562-H)</strong><div>L2.10 Level 2, KL Gateway Mall,</div><div>Jalan Kerinchi, Kampung Kerinchi,</div><div>59200, W.P. Kuala Lumpur</div><div>Company contact: 017- 487 9100</div></section>
+      </header>
+      <div class="title">E-RECEIPT</div>
+      <section class="details">
+        <div class="detail-row bill-row"><div class="detail-label">Bill To:</div><div class="detail-value">{{recipient_name}}</div><div class="detail-label">DATE:</div><div class="detail-value date-value">{{purchase_date}}</div></div>
+        <div class="detail-row reference-row"><div class="detail-label">Reference Number :</div><div class="detail-value">{{student_id}}</div><div class="detail-label">INVOICE NO.</div><div class="detail-value invoice-value">{{invoice_number}}</div></div>
+      </section>
+      <section class="items">
+        <div class="items-row items-header"><div>ITEM</div><div>DESCRIPTION</div><div>QUANTITY</div><div>UNIT(RM)</div><div>TOTAL(RM)</div></div>
+        <div class="items-row data-row"><div>1</div><div class="description">{{package_name}}</div><div>{{quantity}}</div><div class="amount">{{price}}</div><div class="amount">{{price}}</div></div>
+        <div class="items-row blank-row"><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="items-row total-row"><div></div><div class="total-label">TOTAL<br>(RM)</div><div class="amount">{{price}}</div></div>
+      </section>
+      <footer class="footer"><div>*This receipt is computer generated and no signature is required.</div><div>Authorised by HELLOWORLD ONLINE EDUCATION PTE LTD</div></footer>
+    </article>
+  </main>
+</body>
+</html>
